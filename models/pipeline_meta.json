@@ -1,0 +1,81 @@
+{
+  "best_model": "RandomForest",
+  "feature_list": [
+    "collision_probability",
+    "proximity_score",
+    "congestion_index",
+    "kessler_index",
+    "distance_to_active_sat_km",
+    "object_size_m",
+    "object_density_per_100km3",
+    "historical_risk",
+    "kinetic_energy_tj",
+    "critical_events_5y",
+    "rcs_m2",
+    "object_mass_kg",
+    "fragment_count_nearby",
+    "eccentricity",
+    "orbital_velocity_km_s"
+  ],
+  "classes": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "test_metrics": {
+    "cv_acc_mean": 0.953,
+    "cv_acc_std": 0.0091,
+    "cv_f1_mean": 0.6535,
+    "cv_f1_std": 0.0953,
+    "test_acc": 0.9681,
+    "test_f1": 0.6328,
+    "test_prec": 0.6517,
+    "test_rec": 0.6509,
+    "test_auc": 0.9923
+  },
+  "all_model_metrics": {
+    "GradientBoosting": {
+      "cv_acc_mean": 0.9744,
+      "cv_acc_std": 0.0045,
+      "cv_f1_mean": 0.7163,
+      "cv_f1_std": 0.114,
+      "test_acc": 0.9732,
+      "test_f1": 0.5661,
+      "test_prec": 0.5615,
+      "test_rec": 0.5787,
+      "test_auc": 0.661
+    },
+    "ExtraTrees": {
+      "cv_acc_mean": 0.9681,
+      "cv_acc_std": 0.006,
+      "cv_f1_mean": 0.6387,
+      "cv_f1_std": 0.1842,
+      "test_acc": 0.9715,
+      "test_f1": 0.511,
+      "test_prec": 0.503,
+      "test_rec": 0.5199,
+      "test_auc": 0.9911
+    },
+    "RandomForest": {
+      "cv_acc_mean": 0.953,
+      "cv_acc_std": 0.0091,
+      "cv_f1_mean": 0.6535,
+      "cv_f1_std": 0.0953,
+      "test_acc": 0.9681,
+      "test_f1": 0.6328,
+      "test_prec": 0.6517,
+      "test_rec": 0.6509,
+      "test_auc": 0.9923
+    }
+  },
+  "top_shap_features": [
+    "distance_to_active_sat_km",
+    "collision_probability",
+    "proximity_score",
+    "congestion_index",
+    "historical_risk"
+  ],
+  "n_train": 2381,
+  "n_test": 596
+}

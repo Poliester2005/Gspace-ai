@@ -18,11 +18,11 @@ O crescimento acelerado da quantidade de satélites em órbita — impulsionado 
 Esse cenário eleva os riscos operacionais para satélites ativos, prejudica sistemas de comunicação e navegação, e pode desencadear o efeito cascata conhecido como **Síndrome de Kessler**: colisões que geram novos fragmentos, que por sua vez causam mais colisões, tornando algumas órbitas inutilizáveis por décadas.
 
 ### Eventos históricos de referência
-| Ano | Evento | Fragmentos gerados |
-|-----|--------|--------------------|
-| 2007 | Destruição intencional do Fengyun-1C (China) | ~3.500 |
-| 2009 | Colisão Cosmos-2251 × Iridium-33 | ~2.000 |
-| 2021 | Teste ASAT russo (Cosmos-1408) | ~1.500 |
+| Ano  | Evento                                       | Fragmentos gerados |
+| ---- | -------------------------------------------- | ------------------ |
+| 2007 | Destruição intencional do Fengyun-1C (China) | ~3.500             |
+| 2009 | Colisão Cosmos-2251 × Iridium-33             | ~2.000             |
+| 2021 | Teste ASAT russo (Cosmos-1408)               | ~1.500             |
 
 ### ODS Conectadas
 - 🏭 **ODS 9** — Indústria, Inovação e Infraestrutura
@@ -37,16 +37,6 @@ Desenvolver um **pipeline completo de Machine Learning** para classificação de
 
 ---
 
-## � Equipe
-
-- **Debora da Silva Amaral** — RM 550412
-- **Eduardo Pielich** — RM 99767
-- **Gabriel Machado** — RM 99880
-- **Livia Namba Seraphim** — RM 97819
-- **Vitor Hugo Rodrigues** — RM 97758
-
----
-
 ## �📡 Fonte dos Dados
 
 ### API CelesTrak (gratuita, sem autenticação)
@@ -55,12 +45,12 @@ Desenvolver um **pipeline completo de Machine Learning** para classificação de
 
 #### Endpoints utilizados
 
-| Endpoint | Descrição |
-|----------|-----------|
-| `https://celestrak.org/NORAD/elements/gp.php?GROUP=cosmos-2251-debris&FORMAT=CSV` | Fragmentos da colisão Cosmos-2251 |
-| `https://celestrak.org/NORAD/elements/gp.php?GROUP=iridium-33-debris&FORMAT=CSV` | Fragmentos do Iridium-33 |
-| `https://celestrak.org/NORAD/elements/gp.php?GROUP=fengyun-debris&FORMAT=CSV` | Fragmentos do Fengyun-1C |
-| `https://celestrak.org/satcat/records.php?OBJECT_TYPE=DEB&FORMAT=CSV` | Catálogo SATCAT (todos os detritos) |
+| Endpoint                                                                          | Descrição                           |
+| --------------------------------------------------------------------------------- | ----------------------------------- |
+| `https://celestrak.org/NORAD/elements/gp.php?GROUP=cosmos-2251-debris&FORMAT=CSV` | Fragmentos da colisão Cosmos-2251   |
+| `https://celestrak.org/NORAD/elements/gp.php?GROUP=iridium-33-debris&FORMAT=CSV`  | Fragmentos do Iridium-33            |
+| `https://celestrak.org/NORAD/elements/gp.php?GROUP=fengyun-debris&FORMAT=CSV`     | Fragmentos do Fengyun-1C            |
+| `https://celestrak.org/satcat/records.php?OBJECT_TYPE=DEB&FORMAT=CSV`             | Catálogo SATCAT (todos os detritos) |
 
 #### Campos retornados pela API (GP Data)
 ```
@@ -78,26 +68,26 @@ APOAPSIS (km), PERIAPSIS (km)
 
 O dataset final possui **3.000 objetos** e **19 atributos**:
 
-| Feature | Tipo | Descrição |
-|---------|------|-----------|
-| `altitude_km` | float | Altitude média orbital (km) |
-| `orbital_velocity_km_s` | float | Velocidade orbital derivada: √(μ/(R+h)) |
-| `inclination_deg` | float | Inclinação orbital (°) |
-| `eccentricity` | float | Excentricidade da órbita (0=circular) |
-| `period_min` | float | Período orbital em minutos |
-| `bstar_drag` | float | Coeficiente de arrasto atmosférico B* |
-| `object_size_m` | float | Tamanho estimado em metros |
-| `object_mass_kg` | float | Massa estimada em kg |
-| `rcs_m2` | float | Radar Cross Section (m²) |
-| `distance_to_active_sat_km` | float | Distância mínima a satélites ativos |
-| `object_density_per_100km3` | float | Densidade de objetos na vizinhança |
-| `critical_events_5y` | int | Conjunções críticas registradas (5 anos) |
-| `fragment_count_nearby` | int | Fragmentos na mesma faixa de altitude |
-| `collision_probability` | float | P(colisão) estimada — feature derivada |
-| `orbital_region` | cat | LEO / MEO / GEO / HEO |
-| `object_type` | cat | DEB / R/B / PAYLOAD_DEFUNCT |
-| `data_source` | str | CELESTRAK_API ou SYNTHETIC_CALIBRATED |
-| **`risk_level`** | **target** | **LOW / MEDIUM / HIGH / CRITICAL** |
+| Feature                     | Tipo       | Descrição                                |
+| --------------------------- | ---------- | ---------------------------------------- |
+| `altitude_km`               | float      | Altitude média orbital (km)              |
+| `orbital_velocity_km_s`     | float      | Velocidade orbital derivada: √(μ/(R+h))  |
+| `inclination_deg`           | float      | Inclinação orbital (°)                   |
+| `eccentricity`              | float      | Excentricidade da órbita (0=circular)    |
+| `period_min`                | float      | Período orbital em minutos               |
+| `bstar_drag`                | float      | Coeficiente de arrasto atmosférico B*    |
+| `object_size_m`             | float      | Tamanho estimado em metros               |
+| `object_mass_kg`            | float      | Massa estimada em kg                     |
+| `rcs_m2`                    | float      | Radar Cross Section (m²)                 |
+| `distance_to_active_sat_km` | float      | Distância mínima a satélites ativos      |
+| `object_density_per_100km3` | float      | Densidade de objetos na vizinhança       |
+| `critical_events_5y`        | int        | Conjunções críticas registradas (5 anos) |
+| `fragment_count_nearby`     | int        | Fragmentos na mesma faixa de altitude    |
+| `collision_probability`     | float      | P(colisão) estimada — feature derivada   |
+| `orbital_region`            | cat        | LEO / MEO / GEO / HEO                    |
+| `object_type`               | cat        | DEB / R/B / PAYLOAD_DEFUNCT              |
+| `data_source`               | str        | CELESTRAK_API ou SYNTHETIC_CALIBRATED    |
+| **`risk_level`**            | **target** | **LOW / MEDIUM / HIGH / CRITICAL**       |
 
 ### Distribuição por região orbital (dados reais do CelesTrak/ESA)
 - **LEO** (< 2.000 km): ~70% dos detritos catalogados
@@ -151,14 +141,14 @@ CelesTrak API
 
 ### Features derivadas (Engenharia de Atributos)
 
-| Feature | Fórmula | Justificativa |
-|---------|---------|---------------|
-| `congestion_index` | `density × frags / (dist + 1)` | Captura zonas de Kessler |
-| `kinetic_energy_tj` | `0.5 × m × v² / 1e12` | Energia de impacto potencial |
-| `velocity_altitude_ratio` | `v / (h/1000 + 1)` | Risco por velocidade relativa em LEO |
-| `proximity_score` | `(1/(dist+0.1)) × density` | Risco de conjunção imediata |
-| `historical_risk` | `events / (period/100 + 1)` | Frequência normalizada de eventos |
-| `kessler_index` | `frags × density × size` | Potencial de cascata de colisões |
+| Feature                   | Fórmula                        | Justificativa                        |
+| ------------------------- | ------------------------------ | ------------------------------------ |
+| `congestion_index`        | `density × frags / (dist + 1)` | Captura zonas de Kessler             |
+| `kinetic_energy_tj`       | `0.5 × m × v² / 1e12`          | Energia de impacto potencial         |
+| `velocity_altitude_ratio` | `v / (h/1000 + 1)`             | Risco por velocidade relativa em LEO |
+| `proximity_score`         | `(1/(dist+0.1)) × density`     | Risco de conjunção imediata          |
+| `historical_risk`         | `events / (period/100 + 1)`    | Frequência normalizada de eventos    |
+| `kessler_index`           | `frags × density × size`       | Potencial de cascata de colisões     |
 
 ### Critério de risco (variável alvo)
 
@@ -174,12 +164,12 @@ risk_score = (
 )
 ```
 
-| Risk Score | Classe |
-|-----------|--------|
-| 0.00–0.25 | LOW |
-| 0.25–0.50 | MEDIUM |
-| 0.50–0.75 | HIGH |
-| 0.75–1.00 | CRITICAL |
+| Risk Score | Classe   |
+| ---------- | -------- |
+| 0.00–0.25  | LOW      |
+| 0.25–0.50  | MEDIUM   |
+| 0.50–0.75  | HIGH     |
+| 0.75–1.00  | CRITICAL |
 
 ---
 
@@ -223,18 +213,18 @@ RandomForestClassifier(
 
 ### Métricas no conjunto de teste (20% hold-out)
 
-| Modelo | Accuracy | F1-Macro | Precision | Recall | ROC-AUC |
-|--------|----------|----------|-----------|--------|---------|
-| GradientBoosting | 0.9666 | 0.8502 | 0.9390 | 0.8049 | 0.9966 |
-| ExtraTrees | 0.9632 | 0.7883 | 0.7900 | 0.7847 | 0.9940 |
+| Modelo             | Accuracy   | F1-Macro   | Precision  | Recall     | ROC-AUC    |
+| ------------------ | ---------- | ---------- | ---------- | ---------- | ---------- |
+| GradientBoosting   | 0.9666     | 0.8502     | 0.9390     | 0.8049     | 0.9966     |
+| ExtraTrees         | 0.9632     | 0.7883     | 0.7900     | 0.7847     | 0.9940     |
 | **RandomForest** ⭐ | **0.9682** | **0.8612** | **0.9500** | **0.8133** | **0.9955** |
 
 ### Cross-Validation (StratifiedKFold, k=5)
 
-| Modelo | CV Accuracy | CV F1-Macro |
-|--------|-------------|-------------|
-| GradientBoosting | 0.9602 ± 0.0037 | 0.7705 ± 0.0544 |
-| ExtraTrees | 0.9514 ± 0.0054 | 0.7829 ± 0.0355 |
+| Modelo             | CV Accuracy         | CV F1-Macro         |
+| ------------------ | ------------------- | ------------------- |
+| GradientBoosting   | 0.9602 ± 0.0037     | 0.7705 ± 0.0544     |
+| ExtraTrees         | 0.9514 ± 0.0054     | 0.7829 ± 0.0355     |
 | **RandomForest** ⭐ | **0.9552 ± 0.0073** | **0.7822 ± 0.0828** |
 
 > **Random Forest** foi selecionado como melhor modelo pelo critério **F1-Macro**, por melhor equilibrar precisão e recall nas 4 classes — incluindo as minoritárias (HIGH e CRITICAL).
@@ -247,13 +237,13 @@ O **SHAP (SHapley Additive exPlanations)** revela quais features mais influencia
 
 ### Top 5 features por importância SHAP global
 
-| Rank | Feature | Impacto | Interpretação |
-|------|---------|---------|---------------|
-| 1 | `collision_probability` | ⬆️ Muito Alto | Feature sintética mais preditiva — captura efeito combinado de múltiplos fatores |
-| 2 | `proximity_score` | ⬆️ Alto | Regiões congestionadas com pouca distância a satélites ativos = risco imediato |
-| 3 | `congestion_index` | ⬆️ Alto | Detecta zonas com características de Síndrome de Kessler |
-| 4 | `object_density_per_100km3` | ⬆️ Médio | Alta densidade amplifica probabilidade de múltiplas colisões |
-| 5 | `historical_risk` | ⬆️ Médio | Histórico de conjunções prediz comportamento futuro |
+| Rank | Feature                     | Impacto      | Interpretação                                                                    |
+| ---- | --------------------------- | ------------ | -------------------------------------------------------------------------------- |
+| 1    | `collision_probability`     | ⬆️ Muito Alto | Feature sintética mais preditiva — captura efeito combinado de múltiplos fatores |
+| 2    | `proximity_score`           | ⬆️ Alto       | Regiões congestionadas com pouca distância a satélites ativos = risco imediato   |
+| 3    | `congestion_index`          | ⬆️ Alto       | Detecta zonas com características de Síndrome de Kessler                         |
+| 4    | `object_density_per_100km3` | ⬆️ Médio      | Alta densidade amplifica probabilidade de múltiplas colisões                     |
+| 5    | `historical_risk`           | ⬆️ Médio      | Histórico de conjunções prediz comportamento futuro                              |
 
 ### Insights do SHAP
 
@@ -343,13 +333,13 @@ orbital-guardian-ai/
 
 ## 🌐 Links
 
-| Recurso | Link |
-|---------|------|
-| 🚀 Aplicação em funcionamento | `https://orbital-guardian-ai.streamlit.app` *(após deploy)* |
-| 📦 Repositório GitHub | `https://github.com/SEU_USUARIO/orbital-guardian-ai` |
-| 📡 CelesTrak GP Data API | https://celestrak.org/NORAD/elements/gp.php |
-| 📚 Documentação CelesTrak | https://celestrak.org/NORAD/documentation/gp-data-formats.php |
-| 🛰️ SATCAT Documentation | https://celestrak.org/satcat/satcat-format.php |
+| Recurso                      | Link                                                          |
+| ---------------------------- | ------------------------------------------------------------- |
+| 🚀 Aplicação em funcionamento | `https://orbital-guardian-ai.streamlit.app` *(após deploy)*   |
+| 📦 Repositório GitHub         | `https://github.com/SEU_USUARIO/orbital-guardian-ai`          |
+| 📡 CelesTrak GP Data API      | https://celestrak.org/NORAD/elements/gp.php                   |
+| 📚 Documentação CelesTrak     | https://celestrak.org/NORAD/documentation/gp-data-formats.php |
+| 🛰️ SATCAT Documentation       | https://celestrak.org/satcat/satcat-format.php                |
 
 ---
 
@@ -367,27 +357,22 @@ orbital-guardian-ai/
 
 ## 🧩 Funcionalidades da Aplicação
 
-| Aba | Funcionalidade |
-|-----|----------------|
-| 🎯 Predição Individual | Sliders para 16 parâmetros → classificação em tempo real com probabilidades por classe e consenso entre os 3 modelos |
-| 📁 Análise em Lote | Upload de CSV → classificação em lote → download do resultado |
-| 📊 Dashboard | Visualizações interativas do dataset (Plotly): distribuição de risco, altitude, densidade, região orbital |
-| 🔬 Interpretabilidade SHAP | 4 gráficos SHAP interativos + tabela de importância + explicação textual das features |
-| ⚖️ Comparativo de Modelos | Radar chart + tabela de métricas + matrizes de confusão dos 3 modelos |
+| Aba                       | Funcionalidade                                                                                                       |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 🎯 Predição Individual     | Sliders para 16 parâmetros → classificação em tempo real com probabilidades por classe e consenso entre os 3 modelos |
+| 📁 Análise em Lote         | Upload de CSV → classificação em lote → download do resultado                                                        |
+| 📊 Dashboard               | Visualizações interativas do dataset (Plotly): distribuição de risco, altitude, densidade, região orbital            |
+| 🔬 Interpretabilidade SHAP | 4 gráficos SHAP interativos + tabela de importância + explicação textual das features                                |
+| ⚖️ Comparativo de Modelos  | Radar chart + tabela de métricas + matrizes de confusão dos 3 modelos                                                |
 
 ---
 
 ## 👥 Equipe
 
-*Adicione os nomes dos integrantes aqui.*
+- **Debora da Silva Amaral** — RM 550412
+- **Eduardo Pielich** — RM 99767
+- **Gabriel Machado** — RM 99880
+- **Livia Namba Seraphim** — RM 97819
+- **Vitor Hugo Rodrigues** — RM 97758
 
 ---
-
-## 📚 Referências
-
-- Kelso, T.S. (2020). *CelesTrak: A New Way to Obtain GP Data*. https://celestrak.org/NORAD/documentation/gp-data-formats.php
-- ESA. (2023). *ESA's Space Debris Annual Report*. European Space Agency.
-- NASA. (2024). *Orbital Debris Quarterly News*, Vol. 28, Issue 1.
-- Lundberg, S. M., & Lee, S. I. (2017). *A Unified Approach to Interpreting Model Predictions*. NeurIPS 2017.
-- Kessler, D. J., & Cour-Palais, B. G. (1978). *Collision Frequency of Artificial Satellites: The Creation of a Debris Belt*. JGR.
-"# Gspace-ai" 
